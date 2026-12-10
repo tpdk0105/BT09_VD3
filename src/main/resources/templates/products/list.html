@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layouts/layout :: head('Products')}"></head>
+<body>
+<div th:replace="~{layouts/layout :: page(~{::main})}">
+    <main>
+        <h1>Quản lý Products</h1>
+        <div th:if="${success}" class="alert success" th:text="${success}"></div>
+
+        <div class="toolbar">
+            <form th:action="@{/products}" method="get">
+                <input name="keyword" th:value="${keyword}" placeholder="Tên sản phẩm, mô tả...">
+                <select name="size" onchange="this.form.submit()" style="width:auto;margin:0;">
+                    <option value="5" th:selected="${size == 5}">5 / trang</option>
+                    <option value="10" th:selected="${size == 10}">10 / trang</option>
+                    <option value="20" th:selected="${size == 20}">20 / trang</option>
+                </select>
+                <button class="button" type="submit">Tìm kiếm</button>
+            </form>
+            <a class="button" th:href="@{/products/create}">+ Thêm Product</a>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Ảnh</th>
+                    <th>Name</th>
+                    <th>Price</th>
+                    <th>User</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="p : ${products.content}">
+                    <td th:text="${p.id}"></td>
+                    <td>
+                        <img th:if="${p.imageUrl != null}"
+                             th:src="${#strings.contains(p.imageUrl, '|') ? #strings.substringBefore(p.imageUrl, '|') : p.imageUrl}"
+                             class="thumb" alt="Product">
+                        <span th:unless="${p.imageUrl != null}">No image</span>
+                    </td>
+                    <td th:text="${p.name}"></td>
+                    <td th:text="${#numbers.formatDecimal(p.price, 0, 'COMMA', 0, 'POINT')}"></td>
+                    <td th:text="${p.username}"></td>
+                    <td class="actions">
+                        <a th:href="@{/products/edit/{id}(id=${p.id})}">Sửa</a>
+                        <form th:action="@{/products/delete/{id}(id=${p.id})}" method="post">
+                            <button type="submit" class="danger-link"
+                                    onclick="return confirm('Xóa product này?')">Xóa</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="pagination" th:if="${products.totalPages > 1}">
+            <a th:each="i : ${#numbers.sequence(0, products.totalPages - 1)}"
+               th:href="@{/products(keyword=${keyword}, page=${i}, size=${size})}"
+               th:text="${i + 1}"
+               th:classappend="${i == products.number ? 'active' : ''}"></a>
+        </div>
+    </main>
+</div>
+</body>
+</html>

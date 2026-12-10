@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layouts/layout :: head('Đăng ký')}"></head>
+<body>
+<div class="auth-page">
+    <div class="auth-card">
+        <h1>Đăng ký tài khoản</h1>
+        <form th:action="@{/register}" th:object="${registerDTO}" method="post">
+            <div th:if="${#fields.hasGlobalErrors()}" class="alert error" th:errors="*{global}"></div>
+
+            <label>Username</label>
+            <input th:field="*{username}" required>
+            <small class="error-text" th:errors="*{username}"></small>
+
+            <label>Email</label>
+            <input th:field="*{email}" type="email" required>
+            <small class="error-text" th:errors="*{email}"></small>
+
+            <label>Họ tên</label>
+            <input th:field="*{fullName}" required>
+            <small class="error-text" th:errors="*{fullName}"></small>
+
+            <label>Mật khẩu</label>
+            <input th:field="*{password}" type="password" required>
+            <small class="error-text" th:errors="*{password}"></small>
+
+            <label>Xác nhận mật khẩu</label>
+            <input th:field="*{confirmPassword}" type="password" required>
+            <small class="error-text" th:errors="*{confirmPassword}"></small>
+
+            <button class="button full" type="submit">Đăng ký &amp; Gửi OTP</button>
+        </form>
+        <p class="mt">Đã có tài khoản? <a th:href="@{/login}">Đăng nhập</a></p>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layouts/layout :: head('User Form')}"></head>
+<body>
+<div th:replace="~{layouts/layout :: page(~{::main})}">
+    <main>
+        <div class="form-card">
+            <h1 th:text="${mode == 'create' ? 'Thêm User' : 'Cập nhật User'}"></h1>
+            <form th:action="${mode == 'create' ? '/users/create' : '/users/edit/' + userDTO.id}"
+                  th:object="${userDTO}" method="post">
+                <div th:if="${#fields.hasGlobalErrors()}" class="alert error" th:errors="*{global}"></div>
+
+                <label>Username</label>
+                <input th:field="*{username}" required>
+                <small class="error-text" th:errors="*{username}"></small>
+
+                <label>Email</label>
+                <input th:field="*{email}" type="email" required>
+                <small class="error-text" th:errors="*{email}"></small>
+
+                <label>Họ tên</label>
+                <input th:field="*{fullName}" required>
+                <small class="error-text" th:errors="*{fullName}"></small>
+
+                <label>Role</label>
+                <select th:field="*{roleName}">
+                    <option value="ROLE_USER">ROLE_USER</option>
+                    <option value="ROLE_ADMIN">ROLE_ADMIN</option>
+                </select>
+
+                <label style="display:flex;align-items:center;gap:8px;margin-bottom:15px;">
+                    <input type="checkbox" th:field="*{enabled}" style="width:auto;margin:0;">
+                    Kích hoạt tài khoản
+                </label>
+
+                <div class="actions">
+                    <button class="button" type="submit">Lưu</button>
+                    <a class="button secondary" th:href="@{/users}">Hủy</a>
+                </div>
+            </form>
+        </div>
+    </main>
+</div>
+</body>
+</html>

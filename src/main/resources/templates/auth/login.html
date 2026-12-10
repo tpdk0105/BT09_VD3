@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layouts/layout :: head('Đăng nhập')}"></head>
+<body>
+<div class="auth-page">
+    <div class="auth-card">
+        <h1>Đăng nhập</h1>
+        <div th:if="${param.error}" class="alert error">Sai tài khoản, mật khẩu hoặc tài khoản chưa xác nhận OTP.</div>
+        <div th:if="${param.expired}" class="alert error">Tài khoản đã đăng nhập ở trình duyệt khác, phiên này đã hết hạn.</div>
+        <div th:if="${param.logout}" class="alert success">Đã đăng xuất thành công.</div>
+        <div th:if="${success}" class="alert success" th:text="${success}"></div>
+
+        <form th:action="@{/login}" method="post">
+            <label>Username</label>
+            <input name="username" required autofocus>
+
+            <label>Mật khẩu</label>
+            <input name="password" type="password" required>
+
+            <button class="button full" type="submit">Đăng nhập</button>
+        </form>
+
+        <p class="mt">
+            Chưa có tài khoản? <a th:href="@{/register}">Đăng ký</a><br>
+            <a th:href="@{/forgot-password}">Quên mật khẩu?</a>
+        </p>
+    </div>
+</div>
+</body>
+</html>
